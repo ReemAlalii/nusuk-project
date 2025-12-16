@@ -1,0 +1,236 @@
+
+:root {
+    --gold: #d4af37;
+    --gold-dark: #b89446;
+    --gold-light: #faefd4;
+
+    --bg: #ffffff;
+    --bg-soft: #f7f4ef;
+    --text: #333;
+    --text-soft: #666;
+    --shadow: 0 8px 18px rgba(0,0,0,0.08);
+
+    --radius: 14px;
+    --transition: .25s ease;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: "Cairo", sans-serif;
+    background: var(--bg-soft);
+    color: var(--text);
+    line-height: 1.7;
+}
+.container { width: 92%; max-width: 1200px; margin: auto; }
+
+/* ----------------------- HERO ----------------------- */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+    url("https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=80")
+    center/cover;
+    text-align: center;
+    padding: 120px 0;
+    color: #fff;
+}
+.hero h2 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: white;
+}
+.hero p { font-size: 1.25rem; opacity: .9; margin-bottom: 25px; }
+
+.cta-button {
+    display: inline-block;
+    padding: 14px 32px;
+    background: var(--gold);
+    color: #fff;
+    border-radius: 50px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+.cta-button:hover {
+    background: var(--gold-dark);
+    transform: translateY(-3px);
+}
+
+/* ----------------------- FILTERS ----------------------- */
+.filters {
+    background: #fff;
+    padding: 25px;
+    margin-top: -50px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+.filter-container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.filter-group { flex: 1; min-width: 200px; }
+.filter-group label { font-weight: 700; color: var(--gold-dark); margin-bottom: 6px; display: block; }
+.filter-group select {
+    width: 100%;
+    padding: 12px;
+    border-radius: var(--radius);
+    border: 2px solid #e8dcbf;
+    background: #fff;
+    transition: var(--transition);
+}
+.filter-group select:focus { border-color: var(--gold); }
+.filter-button {
+    padding: 12px 28px;
+    background: var(--gold-dark);
+    border: none;
+    border-radius: var(--radius);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+.filter-button:hover { background: var(--gold); transform: translateY(-2px); }
+
+/* ----------------------- SECTION TITLE ----------------------- */
+.section-title { text-align: center; margin-bottom: 50px; }
+.section-title h2 {
+    font-size: 2.3rem;
+    padding-bottom: 12px;
+    display: inline-block;
+    position: relative;
+    color: var(--gold-dark);
+}
+.section-title h2::after {
+    content: "";
+    width: 90px;
+    height: 4px;
+    background: linear-gradient(to right,var(--gold),var(--gold-dark));
+    position: absolute;
+    bottom: 0;
+    right: 50%;
+    transform: translateX(50%);
+    border-radius: 3px;
+}
+
+/* ----------------------- RITUALS ----------------------- */
+.rituals { padding: 80px 0; }
+.rituals-container {
+    display: grid;
+    gap: 25px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.ritual-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding-bottom: 25px;
+    text-align: center;
+    border-top: 5px solid var(--gold);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+.ritual-card:hover { transform: translateY(-7px); }
+.ritual-icon {
+    width: 65px;
+    height: 65px;
+    margin: 25px auto;
+    border-radius: 50%;
+    background: linear-gradient(to right,var(--gold),var(--gold-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.6rem;
+}
+.offer-button {
+    background: var(--gold);
+    padding: 8px 20px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: #fff;
+    font-weight: 700;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+.offer-button:hover { background: var(--gold-dark); }
+
+/* ----------------------- PACKAGES ----------------------- */
+.packages { padding: 90px 0; }
+.packages-grid {
+    display: grid;
+    gap: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(330px,1fr));
+}
+.package-card {
+    background: #fff;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid #eee5d5;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+.package-card:hover { transform: translateY(-8px); }
+.package-header {
+    background: linear-gradient(135deg,var(--gold),var(--gold-dark));
+    padding: 22px;
+    color: #fff;
+    position: relative;
+}
+.package-price {
+    position: absolute;
+    left: 20px;
+    top: 20px;
+    background: #fff;
+    color: var(--gold-dark);
+    padding: 6px 18px;
+    border-radius: 30px;
+    font-weight: 800;
+}
+.package-details { padding: 25px; }
+.details-list { list-style: none; }
+.details-list li {
+    padding: 10px 0;
+    border-bottom: 1px dashed #ebebeb;
+    color: var(--text-soft);
+}
+.details-list i { color: var(--gold-dark); margin-left: 10px; }
+.package-button {
+    width: 100%; padding: 13px; border-radius: var(--radius);
+    border: none; background: var(--gold-dark);
+    color: #fff; font-weight: 700;
+    cursor: pointer; transition: var(--transition);
+}
+.package-button:hover { background: var(--gold); }
+
+/* ----------------------- FEATURES ----------------------- */
+.features { padding: 80px 0; background: var(--bg-soft); }
+.features-grid {
+    display: grid;
+    gap: 25px;
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+}
+.feature-card {
+    background: #fff;
+    text-align: center;
+    padding: 35px 25px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+.feature-card:hover { transform: translateY(-8px); }
+.feature-icon {
+    width: 75px; height: 75px; border-radius: 50%;
+    background: var(--gold-light);
+    display: flex; align-items: center; justify-content: center;
+    margin: auto;
+    border: 2px solid #e8dcbf;
+    margin-bottom: 18px;
+}
+.feature-icon i { font-size: 2rem; color: var(--gold-dark); }
+
+/* ----------------------- RESPONSIVE ----------------------- */
+@media (max-width: 768px) {
+    .hero h2 { font-size: 2.2rem; }
+    .packages-grid { grid-template-columns: 1fr; }
+}

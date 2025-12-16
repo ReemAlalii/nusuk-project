@@ -1,0 +1,61 @@
+.auth-container {
+  width: 100%;
+  height: 85vh;
+  /* background: url("./assets/kaaba.jpg") center/cover; */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.auth-box {
+  width: 360px;
+  background: #ffffffcc;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px #00000030;
+  text-align: center;
+  backdrop-filter: blur(5px);
+}
+
+.auth-box h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.auth-box form input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  font-size: 16px;
+  outline: none;
+}
+input{
+  outline: none;
+}
+.auth-btn {
+  width: 100%;
+  padding: 12px;
+  background: #c0973e;
+  border: none;
+  color: white;
+  font-size: 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.auth-btn:hover {
+  background: #B28D3B;
+}
+
+.switch {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.switch a {
+  color: #b8922f;
+  text-decoration: none;
+}

@@ -1,25 +1,38 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import Navbar from "./Navbar";
+import Home from "./Home";
+import Register from "./register";
+import Login from "./login";
+import { Routes,Route } from "react-router-dom";
+import Booking from "./booking";
+import Package from "./package";
+import ForgotPassword from "./forgetPassword";
+import VerifyCode from "./verifyCode";
+import ResetPassword from "./resetPassword";
 
 function App() {
+  const [page, setPage] = useState("home");
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+     <Navbar/>
+     <Routes>
+      <Route path="/" element={<Home/>}/>
+      <Route path="/login" element={<Login/>}/>
+      <Route path="/register" element={<Register/>}/>
+      <Route path="/booking" element={<Booking/>}/>
+      <Route path="/package" element={<Package/>}></Route>
+      <Route path="/forgetpassword" element={<ForgotPassword/>}></Route>
+      <Route path="/verifycode" element={<VerifyCode/>}></Route>
+      <Route path="/resetpassword" element={<ResetPassword/>}></Route>
+     </Routes> 
+    </>
   );
 }
 
 export default App;
+
+
+
+
+
