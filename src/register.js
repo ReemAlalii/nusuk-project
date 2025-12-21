@@ -2,22 +2,21 @@ import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import "./Auth.css";
-import { jwtDecode } from "jwt-decode";
 
 export default function Register() {
   const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
   const navigate = useNavigate();
   const [passwordError, setPasswordError] = useState("");
-  const [success, setSuccess] = useState("");  // نستخدم هذه الرسالة لنجاح العملية
+  const [success, setSuccess] = useState("");  
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     password: "",
     phone: "",
     nationality: "",
-    gendre: "",  // تصحيح الكلمة من gendre إلى gender
+    gendre: "",  
   });
-  const [error, setError] = useState("");  // نعرض الأخطاء هنا
+  const [error, setError] = useState("");  
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -28,8 +27,8 @@ export default function Register() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError(""); // إعادة تعيين رسالة الخطأ
-    setSuccess(""); // إعادة تعيين رسالة النجاح
+    setError("");
+    setSuccess(""); 
 
     if (!passwordRegex.test(formData.password)) {
       setPasswordError(
@@ -37,7 +36,7 @@ export default function Register() {
       );
 
       setTimeout(() => {
-        setPasswordError("");  // مسح رسالة الخطأ بعد 3 ثواني
+        setPasswordError("");  
       }, 3000);
       return;
     }
@@ -47,19 +46,21 @@ export default function Register() {
         "http://nusuk.somee.com/api/Auth/register",
         formData
       );
-      setSuccess("تم إنشاء الحساب بنجاح!");  // تحديد رسالة النجاح هنا
+       const token = response.data.token;
+       localStorage.setItem("token",token);
+      setSuccess("تم إنشاء الحساب بنجاح!");  
       setFormData({
         name: "",
         email: "",
         password: "",
         phone: "",
         nationality: "",
-        gendre: "",  // إعادة تعيين الحقول بعد التسجيل
+        gendre: "",  
       });
-      setPasswordError(""); // مسح خطأ كلمة المرور
+      setPasswordError(""); 
 
       setTimeout(() => {
-        navigate("/login");  // الانتقال إلى صفحة تسجيل الدخول بعد 2 ثانية
+        navigate("/login");  
       }, 4000);
 
     } catch (err) {
@@ -139,6 +140,11 @@ export default function Register() {
     </div>
   );
 }
+
+
+
+
+
 
 
 

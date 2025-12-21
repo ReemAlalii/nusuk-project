@@ -160,7 +160,7 @@ export default function Package() {
                                  onClick={() => navigate("/booking",{
                                     state:{
                                         price:12500,
-                                        packageType:"عمرةرمضان المباركة",
+                                        pckageName:"عمرةرمضان المباركة",
                                     }
                                  })}
                                 >احجز الآن</button>
@@ -188,7 +188,7 @@ export default function Package() {
                                  onClick={() =>navigate("/booking",{
                                     state:{
                                         price:35000,
-                                        packageType:"برنامج الحج المتميز",
+                                        pckageName:"برنامج الحج المتميز",
                                     },
                                   
                                  })}
@@ -216,7 +216,7 @@ export default function Package() {
                                  className="package-button"
                                  onClick={() => navigate("/booking",{
                                     state:{
-                                        packageType:"عمرة العائلة الذهبية",
+                                        pckageName:"عمرة العائلة الذهبية",
                                         price:18500,
                                     }
                                  })}
