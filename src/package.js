@@ -122,7 +122,7 @@ export default function Package() {
                     <div className="section-title">
                         <div>
                             <h2>عروضنا المميزة</h2>
-                            {caravans.map(caravan => (
+                            {/* {caravans.map(caravan => (
                                 <div key={caravan.id}>
                                     <h3>{caravan.name}</h3>
                                     <p>السعر: {caravan.totalPrice} ر.س</p>
@@ -134,7 +134,7 @@ export default function Package() {
                                         احجز الآن
                                     </button>
                                 </div>
-                            ))}
+                            ))} */}
                         </div>
                     </div>
 
@@ -158,8 +158,9 @@ export default function Package() {
                                 <button
                                  className="package-button"
                                  onClick={() => navigate("/booking",{
-                                    state:{packageType:"عمرةرمضان المباركة",
+                                    state:{
                                         price:12500,
+                                        packageType:"عمرةرمضان المباركة",
                                     }
                                  })}
                                 >احجز الآن</button>
@@ -185,8 +186,9 @@ export default function Package() {
                                 <button
                                  className="package-button"
                                  onClick={() =>navigate("/booking",{
-                                    state:{packageType:"برنامج الحج المتميز",
-                                          price:35000
+                                    state:{
+                                        price:35000,
+                                        packageType:"برنامج الحج المتميز",
                                     },
                                   
                                  })}
@@ -277,14 +279,6 @@ export default function Package() {
     );
 
 }
-
-
-
-
-
-
-
-
 
 
 

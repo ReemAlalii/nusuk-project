@@ -1,28 +1,26 @@
 import React, { useState, useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 import "./book.css";
 
 export default function Booking() {
   const location = useLocation();
-  const { caravanId, price } = location.state || {}; // البيانات من صفحة العروض
+
+  const { caravanId, price,packageType } = location.state || {}; // البيانات من صفحة العروض
+  const navigate = useNavigate();
+  const [userData, setUserData] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   const [formData, setFormData] = useState({
-    name: "",
+    userName: "",
     email: "",
     phone: "",
     gender: "",
     nationality: "",
-    packageType: "",
-    travelers: 1,
-    startDate: "",
-    endDate: "",
-    notes: "",
+    packageType: packageType,
     price: price || 0,
   });
 
-  const [userData, setUserData] = useState(null);
-  const [loading, setLoading] = useState(true);
 
   const USER_ID = "3fa85f64-5717-4562-b3fc-2c963f66afa6"; // مثال، ممكن تاخد من localStorage
 
@@ -37,15 +35,15 @@ export default function Booking() {
           name: res.data.userName,
           email: res.data.email,
           phone: res.data.phone,
-          gender: res.data.gendre,
+          gender: res.data.gender,
           nationality: res.data.nationality,
         }));
         setLoading(false);
       })
-          .catch((err) => {
-            console.error("Error fetching user data:", err);
-            setLoading(false);
-          });
+      .catch((err) => {
+        console.error("Error fetching user data:", err);
+        setLoading(false);
+      });
   }, []);
 
   const handleChange = (e) => {
@@ -83,87 +81,33 @@ export default function Booking() {
         <form onSubmit={handleSubmit}>
           <h1>صفحة الحجز</h1>
           <p>يرجى ملء البيانات لإتمام الحجز</p>
-
-          <div>
-            <label>الاسم الكامل:</label><br />
-            <input
-              type="text"
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              required
-            />
-          </div>
-          <div>
-            <label>البريد الإلكتروني:</label><br />
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-            />
-          </div>
-          <div>
-            <label>رقم الهاتف:</label><br />
-            <input
-              type="tel"
-              name="phone"
-              value={formData.phone}
-              onChange={handleChange}
-              required
-            />
-          </div>
-          <div>
-            <label>الجنس:</label><br />
-            <select
-              name="gender"
-              value={formData.gender}
-              onChange={handleChange}
-              required
-            >
-              <option value="">اختر الجنس</option>
-              <option value="male">ذكر</option>
-              <option value="female">أنثى</option>
-            </select>
-          </div>
-          <div>
-            <label>الباقة:</label><br />
-            <select
-              name="packageType"
-              value={formData.packageType}
-              onChange={handleChange}
-              required
-            >
-              <option value="">اختر الباقة</option>
-              <option value="hajj">حج</option>
-              <option value="umrah">عمرة</option>
-              <option value="combined">حج + عمرة</option>
-
-            </select>
-          </div>
-          <div>
-            <label>الجنسية:</label><br />
-            <input
-              type="text"
-              name="nationality"
-              value={formData.nationality}
-              onChange={handleChange}
-              required
-            />
-          </div>
           <div>
             <label>السعر:</label><br />
             <input
               type="text"
               name="price"
-              value={formData.price}
-              onChange={handleChange}
+              value={price}
               readOnly
             />
           </div>
           <div>
-            <input type="hidden" name="caravanId" value={caravanId}></input>
+            <label>نوع الباقة:</label><br />
+            <input
+              type="text"
+              name="packageType"
+              value={packageType}
+              readOnly
+            />
+          </div>
+         <div>
+            <label>رقم القافلة:</label><br />
+            <input
+              type="text"
+              name="caravanId"
+              value={caravanId}
+              // onChange={handleChange}
+              readOnly
+            />
           </div>
           <button type="submit" className="button">
             إتمام الحجز
@@ -173,9 +117,6 @@ export default function Booking() {
     </div>
   );
 }
-
-
-
 
 
 

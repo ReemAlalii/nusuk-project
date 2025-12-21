@@ -1,19 +1,28 @@
-
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import "./Auth.css";
 import { Link } from "react-router-dom";
+
 function Login() {
   const navigate = useNavigate();
-
+  const [message, setMessage] = useState();
   const [formData, setFormData] = useState({
     email: "",
     password: "",
   });
 
   const [error, setError] = useState("");
-   
+
+  // const userId = localStorage.getItem("userId");
+  // const token = localStorage.getItem("token");
+
+  // useEffect(() => {
+  //   if (!userId || !token) {
+  //     navigate("/login");  // إذا لم يكن هناك userId أو token، أعد التوجيه إلى صفحة تسجيل الدخول
+  //   }
+  // }, [navigate, userId, token]);
+
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
@@ -23,6 +32,9 @@ function Login() {
     setError("");
 
     try {
+      // const headers = {
+      //   Authorization: ` Bearer ${token}`,
+      // };
       const response = await axios.post(
         "http://nusuk.somee.com/api/Auth/login",   // ← غيّري الرابط حسب ال API
         formData
@@ -30,17 +42,20 @@ function Login() {
 
       console.log(response.data);
 
-      // إذا رجّع السيرفر token
-      if (response.data.token) {
-        localStorage.setItem("token", response.data.token);
-      }
-      const userId = response.data.userId || response.data.user?.id;
-      if (userId) {
-        localStorage.setItem("userId", userId);
-      }
+      // // إذا رجّع السيرفر token
+      // if (response.data.token) {
+      //   localStorage.setItem("token", response.data.token);
+      // }
+      // const userId = response.data.userId || response.data.user?.id;
+      // if (userId) {
+      //   localStorage.setItem("userId", userId);
+      // }
 
-      alert("تم تسجيل الدخول بنجاح!");
-      navigate("/booking");
+      setMessage("تم تسجيل الدخول بنجاح");
+
+      setTimeout(() => {
+        navigate("/booking");
+      }, 2000);
 
     } catch (err) {
       console.error(err);
@@ -51,6 +66,7 @@ function Login() {
     <div className="auth-container">
       <div className="auth-box">
         <h2>تسجيل الدخول</h2>
+        {message && <p style={{ color: "green", fontWeight: "bold" }}>{message}</p>}
         {error && <p style={{ color: "red" }}>{error}</p>}
         <form onSubmit={handleSubmit}>
           <input
@@ -78,4 +94,11 @@ function Login() {
 }
 
 export default Login;
+
+
+
+
+
+
+
 

@@ -8,7 +8,7 @@ export default function ForgotPassword() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const navigate = useNavigate();
-
+ 
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -59,4 +59,6 @@ export default function ForgotPassword() {
     </div>
   );
 }
+
+
 
